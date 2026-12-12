@@ -42,14 +42,13 @@ section{padding-top:56px;scroll-margin-top:30px}
 <div class="box"><strong>26 Ekim</strong>Ana sezonun başlangıcı</div>
 <div class="box"><strong>15. bölüm</strong>10 Aralık: İrem Derici konuk, Girlband sahnesi</div>
 <div class="box"><strong>14 + 14</strong>Yarışan girlband ve boyband adayı</div>
-<div class="box"><strong>6 veda</strong>İlk 3 haftada elenenler</div>
 </div>
 <p class="mut">Veriler 12 Aralık 2026 itibarıyla derlendi; 4. hafta henüz sürüyor.</p>
 </header>
 
 <style>
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-.p{text-align:left;padding:12px;border-radius:16px}.p.out{opacity:.45}
+.p{text-align:left;padding:12px;border-radius:16px}
 .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 15px Unbounded,system-ui;color:#0d0b16;margin-bottom:8px}
 .G .av,.av.G{background:var(--g)}.B .av,.av.B{background:var(--b)}
 .p small{display:block;color:var(--mut)}
@@ -59,7 +58,7 @@ section{padding-top:56px;scroll-margin-top:30px}
 .sl{display:grid;grid-template-columns:110px 1fr 36px;gap:8px;align-items:center}.sl input{padding:0;accent-color:var(--a)}
 </style>
 <section id="kadro"><h2>Kadro</h2>
-<p class="mut">Bir karta dokun: puan grafiğini gör, kendi yetenek puanlarını ver.</p>
+<p class="mut">Bir karta dokun: toplam puanı gör, kendi yetenek puanlarını ver.</p>
 <div class="row" id="filters"></div><div class="grid" id="cards"></div><div class="box" id="detail"></div></section>
 
 <style>
@@ -91,15 +90,15 @@ ol{padding-left:22px}
 <details><summary>Sonuçlar açıklandı mı? Puanını hesapla</summary><div class="form" id="reals"></div><div class="row"><button id="pscore">Hesapla</button><strong id="pres"></strong></div></details></div></section>
 
 <style>
-.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:420px}
-th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut)}tr.out td{opacity:.45}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut)}
 .bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;display:flex}.bar i{background:var(--g)}.bar b{background:var(--b)}
 </style>
 <section id="tablo"><h2>Kızlar vs. Erkekler</h2>
 <div class="box" id="vs"></div>
 <div class="row"><button id="tg" class="on">Girlband</button><button id="tb">Boyband</button></div>
-<div class="tw"><table><thead><tr><th>Aday</th><th>H1</th><th>H2</th><th>H3</th><th>H4*</th><th>MVP†</th></tr></thead><tbody id="tbody"></tbody></table></div>
-<p class="mut">Kümülatif puan: grup Big Yes +1, MVP +1, elenenden Big Yes +1, Big No -1. *4. hafta devam ediyor. †MVP sayısı 3. hafta sonu itibarıyla. Kaynak: hayran takip sitesi <a href="https://www.trpophub.com/big5" target="_blank" rel="noopener">TRPopHub</a> (resmi değildir).</p></section>
+<div class="tw"><table><thead><tr><th>Aday</th><th>Toplam puan</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<p class="mut">Güncel toplam puanlar (12 Aralık 2026). Kaynak: hayran takip sitesi <a href="https://www.trpophub.com/big5" target="_blank" rel="noopener">TRPopHub</a> (resmi değildir).</p></section>
 
 <style>.perf{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.perf select{min-width:110px}</style>
 <section id="sahne"><h2>Sahneleri Puanla</h2><p class="mut">Her sahneye 10 üzerinden puan ver, kendi listen oluşsun.</p><div id="perfs"></div>
@@ -116,28 +115,26 @@ const $=s=>document.querySelector(s), el=(t,c,x)=>{const e=document.createElemen
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('b5_'+k))??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem('b5_'+k,JSON.stringify(v))}catch(e){}};
 const tweet=t=>{const a=el('a');a.href='https://x.com/intent/tweet?text='+encodeURIComponent(t+' #Big5Türkiye');a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()};
-/* [ad, H1, H2, H3, H4, MVP, elendiği hafta] — yeni hafta geldiğinde yalnızca burayı güncelle */
-const G=[['Naz Lal Ceyhan',2,3,4,4,1],['Ecem Eser Atalay',0,2,3,4,1],['Aişe Ayin',1,2,2,3,0],['Fatime Lariz Kitay',1,2,2,3,0],['Ezgi Güçlü',1,2,2,2,0],['Belinay Çebi',0,1,2,2,0],['Zeynep Taşbaşı',1,1,2,2,0],['Cybelle Sude Güçlüer',0,-1,1,1,1],['Tuğçe Oral',0,0,1,1,0],['Ödül Sakuçoğlu',0,0,0,1,0],['Yağmur Aydın',0,0,0,1,0],['Ece Nur Bağış',1,1,0,0,0],['Beril Turhanlar',0,0,0,0,0],['Daria Türker',-1,-1,-1,-1,0],['Lara Louise Wellington',0,0,0,null,0,3],['Esra Bayraktar',0,0,null,null,0,2],['Elvin Özkaya',0,null,null,null,0,1]];
-const B=[['Arda Çatak',0,1,2,2,1],['Harun Gülbahar',2,2,2,2,1],['Arda Özal',0,1,2,2,0],['Poyraz Mert',1,2,2,2,0],['Yiğit Güney',1,1,2,2,0],['Ömer Faruk Kabak',0,0,1,1,1],['Baran Güven',0,1,1,1,0],['Efe Adabaş',1,1,1,1,0],['Kıvanç Öztürk',0,1,1,1,0],['Taha Yıldız',0,0,1,1,0],['Berkay Kendigül',0,0,1,1,0],['Demir Demircioğlu',0,1,1,1,0],['Emir Kolçe',1,1,1,1,0],['Ömür Özkapıcı',0,0,0,0,0],['Eren Ağıllı',0,0,0,null,0,3],['Efe Alim',0,0,null,null,0,2],['Arben Alacalıoğlu',0,null,null,null,0,1]];
-const ALL=[...G.map(r=>({n:r[0],g:'G',w:r.slice(1,5),m:r[5],out:r[6]})),...B.map(r=>({n:r[0],g:'B',w:r.slice(1,5),m:r[5],out:r[6]}))];
-const active=g=>ALL.filter(p=>!p.out&&(!g||p.g===g)), by=n=>ALL.find(p=>p.n===n);
+/* [ad, güncel toplam puan] — yeni hafta geldiğinde yalnızca burayı güncelle; elenen adayın satırını sil */
+const G=[['Naz Lal Ceyhan',4],['Ecem Eser Atalay',4],['Aişe Ayin',3],['Fatime Lariz Kitay',3],['Ezgi Güçlü',2],['Belinay Çebi',2],['Zeynep Taşbaşı',2],['Cybelle Sude Güçlüer',1],['Tuğçe Oral',1],['Ödül Sakuçoğlu',1],['Yağmur Aydın',1],['Ece Nur Bağış',0],['Beril Turhanlar',0],['Daria Türker',-1]];
+const B=[['Arda Çatak',2],['Harun Gülbahar',2],['Arda Özal',2],['Poyraz Mert',2],['Yiğit Güney',2],['Ömer Faruk Kabak',1],['Baran Güven',1],['Efe Adabaş',1],['Kıvanç Öztürk',1],['Taha Yıldız',1],['Berkay Kendigül',1],['Demir Demircioğlu',1],['Emir Kolçe',1],['Ömür Özkapıcı',0]];
+const ALL=[...G.map(r=>({n:r[0],g:'G',s:r[1]})),...B.map(r=>({n:r[0],g:'B',s:r[1]}))];
+const active=g=>ALL.filter(p=>!g||p.g===g), by=n=>ALL.find(p=>p.n===n);
 const ini=n=>n.split(' ').filter((_,i,a)=>i===0||i===a.length-1).map(s=>s[0]).join('');
 const av=p=>el('div','av '+p.g,ini(p.n));
 
 /* Kadro */
 let filter='all';
 function cards(){const c=$('#cards');c.textContent='';
- ALL.filter(p=>filter==='out'?p.out:!p.out&&(filter==='all'||p.g===filter)).forEach(p=>{const b=el('button','p '+p.g+(p.out?' out':''));b.append(av(p),el('span','',p.n),el('small','',p.out?p.out+'. haftada elendi':'Puan: '+p.w[3]));b.onclick=()=>detail(p);c.append(b)})}
-[['all','Yarışanlar'],['G','Girlband'],['B','Boyband'],['out','Elenenler']].forEach(([k,t])=>{const b=el('button',k==='all'?'on':'',t);b.onclick=()=>{filter=k;[...$('#filters').children].forEach(x=>x.className='');b.className='on';$('#detail').style.display='none';cards()};$('#filters').append(b)});
+ ALL.filter(p=>filter==='all'||p.g===filter).forEach(p=>{const b=el('button','p '+p.g);b.append(av(p),el('span','',p.n),el('small','','Toplam puan: '+p.s));b.onclick=()=>detail(p);c.append(b)})}
+[['all','Yarışanlar'],['G','Girlband'],['B','Boyband']].forEach(([k,t])=>{const b=el('button',k==='all'?'on':'',t);b.onclick=()=>{filter=k;[...$('#filters').children].forEach(x=>x.className='');b.className='on';$('#detail').style.display='none';cards()};$('#filters').append(b)});
 const SK=['Vokal','Dans','Karizma','Uyum'];
 function radar(v){const pt=(i,r)=>{const a=i*Math.PI/2-Math.PI/2;return (150+Math.cos(a)*r)+','+(130+Math.sin(a)*r)};
  return '<svg viewBox="0 0 300 260" role="img" aria-label="Yetenek grafiği">'+[25,50,75,100].map(r=>'<polygon fill="none" stroke="#322b4a" points="'+SK.map((_,i)=>pt(i,r)).join(' ')+'"/>').join('')+'<polygon fill="#c7ff4a55" stroke="#c7ff4a" stroke-width="2" points="'+v.map((x,i)=>pt(i,x)).join(' ')+'"/>'+[[150,16,'Vokal'],[275,134,'Dans'],[150,252,'Karizma'],[26,134,'Uyum']].map(t=>'<text x="'+t[0]+'" y="'+t[1]+'" fill="#a79fc4" font-size="12" text-anchor="middle">'+t[2]+'</text>').join('')+'</svg>'}
-function trend(p){const pts=p.w.map((v,i)=>v==null?null:[30+i*80,140-v*26,v,i]).filter(Boolean);
- return '<svg viewBox="0 0 300 200" role="img" aria-label="Haftalık puan"><line x1="20" x2="290" y1="140" y2="140" stroke="#322b4a"/><polyline fill="none" stroke="'+(p.g==='G'?'#ff5fa2':'#4cc9ff')+'" stroke-width="3" points="'+pts.map(a=>a[0]+','+a[1]).join(' ')+'"/>'+pts.map(a=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="4" fill="#f4f1ff"/><text x="'+a[0]+'" y="'+(a[1]-10)+'" fill="#f4f1ff" font-size="12" text-anchor="middle">'+a[2]+'</text><text x="'+a[0]+'" y="192" fill="#a79fc4" font-size="11" text-anchor="middle">H'+(a[3]+1)+'</text>').join('')+'</svg>'}
 function detail(p){const d=$('#detail');d.style.display='block';d.textContent='';
  const all=load('skills',{}),v=all[p.n]||[50,50,50,50];d.append(el('h3','',p.n));
  const two=el('div','two'),l=el('div'),r=el('div'),chart=el('div');chart.innerHTML=radar(v);
- l.append(el('p','mut','Haftalara göre puan')); const t=el('div');t.innerHTML=trend(p);l.append(t);
+ l.append(el('p','mut','Güncel toplam puan'),el('h2','',p.s));
  r.append(el('p','mut','Senin kartın (100 üzerinden)'),chart);
  SK.forEach((s,i)=>{const row=el('label','sl'),inp=el('input'),o=el('span','',v[i]);inp.type='range';inp.min=0;inp.max=100;inp.value=v[i];inp.oninput=()=>{v[i]=+inp.value;o.textContent=inp.value;chart.innerHTML=radar(v);all[p.n]=v;save('skills',all)};row.append(el('span','',s),inp,o);r.append(row)});
  two.append(l,r);d.append(two);d.scrollIntoView({block:'nearest'})}
@@ -155,7 +152,7 @@ function slots(){const s=$('#slots');s.textContent='';
  $('#s5').className=size===5?'on':'';$('#s6').className=size===6?'on':''}
 function put(n,i){if(!by(n))return;const old=team.findIndex(m=>m&&m.n===n),prev=team[i];const m=old>=0?team[old]:{n,r:ROLES[i]};if(old>=0)team[old]=prev||null;team[i]=m;sel=null;keep()}
 function keep(){save('team',team);save('size',size);slots()}
-ALL.filter(p=>!p.out).forEach(p=>{const b=el('button',p.g,(p.g==='G'?'♀ ':'♂ ')+p.n);b.draggable=true;b.style.color=p.g==='G'?'var(--g)':'var(--b)';b.ondragstart=e=>e.dataTransfer.setData('text',p.n);
+ALL.forEach(p=>{const b=el('button',p.g,(p.g==='G'?'♀ ':'♂ ')+p.n);b.draggable=true;b.style.color=p.g==='G'?'var(--g)':'var(--b)';b.ondragstart=e=>e.dataTransfer.setData('text',p.n);
  b.onclick=()=>{let i=sel;if(i==null){if(team.slice(0,size).some(m=>m&&m.n===p.n))return;for(let k=0;k<size;k++)if(!team[k]){i=k;break}}if(i!=null)put(p.n,i)};$('#pool').append(b)});
 $('#s5').onclick=()=>{size=5;sel=null;keep()};$('#s6').onclick=()=>{size=6;sel=null;keep()};
 $('#clr').onclick=()=>{team=[];$('#out').textContent='';keep()};
@@ -195,9 +192,9 @@ $('#pshare').onclick=()=>tweet('Big5 tahminim: '+Q.filter(([k])=>$('#p'+k).value
 $('#pscore').onclick=()=>{const s=load('pred',{});let n=0;Q.forEach(([k])=>{const r=$('#r'+k).value;if(r&&s[k]===r)n+=10});$('#pres').textContent=Object.keys(s).length?'Puanın: '+n+' / 40':'Önce tahmin kaydet.'};
 
 /* Tablo */
-function table(g){const t=$('#tbody');t.textContent='';ALL.filter(p=>p.g===g).sort((a,b)=>(!!a.out-!!b.out)||b.w[3]-a.w[3]).forEach(p=>{const r=el('tr',p.out?'out':'');r.append(el('td','',p.n+(p.out?' (elendi)':'')));p.w.forEach(v=>r.append(el('td','',v==null?'–':v)));r.append(el('td','',p.m));t.append(r)});$('#tg').className=g==='G'?'on':'';$('#tb').className=g==='B'?'on':''}
+function table(g){const t=$('#tbody');t.textContent='';active(g).sort((a,b)=>b.s-a.s).forEach(p=>{const r=el('tr');r.append(el('td','',p.n),el('td','',p.s));t.append(r)});$('#tg').className=g==='G'?'on':'';$('#tb').className=g==='B'?'on':''}
 $('#tg').onclick=()=>table('G');$('#tb').onclick=()=>table('B');
-(function(){const sum=g=>active(g).reduce((s,p)=>s+p.w[3],0),a=sum('G'),b=sum('B');const bar=el('div','bar'),i=el('i'),j=el('b');i.style.width=100*a/(a+b)+'%';j.style.flex=1;bar.append(i,j);$('#vs').append(el('p','','Yarışanların toplam puanı: Kızlar '+a+' · Erkekler '+b),bar)})();
+(function(){const sum=g=>active(g).reduce((s,p)=>s+p.s,0),a=sum('G'),b=sum('B');const bar=el('div','bar'),i=el('i'),j=el('b');i.style.width=100*a/(a+b)+'%';j.style.flex=1;bar.append(i,j);$('#vs').append(el('p','','Yarışanların toplam puanı: Kızlar '+a+' · Erkekler '+b),bar)})();
 
 /* Sahneler */
 const PF=[['w1g','1. hafta · Eleme düellosu: Belinay & Elvin, “Cümlelerim”'],['w1b','1. hafta · Eleme düellosu: Arben & Taha, “Ayrılıyoruz”'],['e12','12. bölüm · Boyband Performans Gecesi #3, “Ayna”'],['e15','15. bölüm · Girlband Performans Gecesi #4, “Touch”']];
