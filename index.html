@@ -197,7 +197,7 @@ $('#tg').onclick=()=>table('G');$('#tb').onclick=()=>table('B');
 (function(){const sum=g=>active(g).reduce((s,p)=>s+p.s,0),a=sum('G'),b=sum('B');const bar=el('div','bar'),i=el('i'),j=el('b');i.style.width=100*a/(a+b)+'%';j.style.flex=1;bar.append(i,j);$('#vs').append(el('p','','Yarışanların toplam puanı: Kızlar '+a+' · Erkekler '+b),bar)})();
 
 /* Sahneler */
-const PF=[['w1g','1. hafta · Eleme düellosu: Belinay & Elvin, “Cümlelerim”'],['w1b','1. hafta · Eleme düellosu: Arben & Taha, “Ayrılıyoruz”'],['e12','12. bölüm · Boyband Performans Gecesi #3, “Ayna”'],['e15','15. bölüm · Girlband Performans Gecesi #4, “Touch”']];
+const PF=[['w1g','1. hafta · Girlband eleme düellosu, “Cümlelerim”'],['w1b','1. hafta · Boyband eleme düellosu, “Ayrılıyoruz”'],['e12','12. bölüm · Boyband Performans Gecesi #3, “Ayna”'],['e15','15. bölüm · Girlband Performans Gecesi #4, “Touch”']];
 const sc=load('perf',{});PF.forEach(([k,t])=>{const d=el('label','box perf'),s=el('select');s.add(new Option('Puan ver',''));for(let i=10;i>0;i--)s.add(new Option(i+' / 10',i));s.value=sc[k]||'';s.onchange=()=>{sc[k]=s.value;save('perf',sc)};d.append(el('span','',t),s);$('#perfs').append(d)});
 
 /* Test */
