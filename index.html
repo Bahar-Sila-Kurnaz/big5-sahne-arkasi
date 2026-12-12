@@ -32,7 +32,7 @@ section{padding-top:56px;scroll-margin-top:30px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .stats strong{display:block;font:800 26px Unbounded,system-ui;color:var(--a)}
 </style>
-<nav><a href="#kadro">Kadro</a><a href="#grup">Grubunu Kur</a><a href="#oyun">O mu, Bu mu?</a><a href="#tahmin">Tahmin</a><a href="#tablo">Puan Durumu</a><a href="#sahne">Sahneler</a><a href="#test">Test</a><a href="#oneri">Öneri</a></nav>
+<nav><a href="#kadro">Kadro</a><a href="#grup">Grubunu Kur</a><a href="#oyun">O mu, Bu mu?</a><a href="#tahmin">Tahmin</a><a href="#sahne">Sahneler</a><a href="#test">Test</a><a href="#oneri">Öneri</a></nav>
 <main>
 <header class="hero">
 <p class="mut">Resmi olmayan hayran sitesi · Big5, Hypers veya yarışmacılarla bağlantısı yoktur</p>
@@ -47,19 +47,21 @@ section{padding-top:56px;scroll-margin-top:30px}
 </header>
 
 <style>
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-.p{text-align:left;padding:12px;border-radius:16px}
+table{width:100%;border-collapse:collapse}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut)}.num{text-align:right;width:120px}
+td button{background:none;border:0;padding:0;text-align:left}td button:hover{color:var(--a)}
 .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 15px Unbounded,system-ui;color:#0d0b16;margin-bottom:8px}
-.G .av,.av.G{background:var(--g)}.B .av,.av.B{background:var(--b)}
-.p small{display:block;color:var(--mut)}
+.av.G{background:var(--g)}.av.B{background:var(--b)}
 #detail{margin-top:14px;display:none}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .two svg{width:100%;max-width:340px;height:auto}
 .sl{display:grid;grid-template-columns:110px 1fr 36px;gap:8px;align-items:center}.sl input{padding:0;accent-color:var(--a)}
 </style>
-<section id="kadro"><h2>Kadro</h2>
-<p class="mut">Bir karta dokun: toplam puanı gör, kendi yetenek puanlarını ver.</p>
-<div class="row" id="filters"></div><div class="grid" id="cards"></div><div class="box" id="detail"></div></section>
+<section id="kadro"><h2>Kadro ve Puanlar</h2>
+<p class="mut">Güncel toplam puanlar (12 Aralık 2026). Bir isme dokunup kendi yetenek puanlarını ver.</p>
+<h3 style="color:var(--g)">Girlband · Kızlar</h3><table><thead><tr><th>Aday</th><th class="num">Toplam puan</th></tr></thead><tbody id="tG"></tbody></table>
+<h3 style="color:var(--b);margin-top:36px">Boyband · Erkekler</h3><table><thead><tr><th>Aday</th><th class="num">Toplam puan</th></tr></thead><tbody id="tB"></tbody></table>
+<div class="box" id="detail"></div>
+<p class="mut">Kaynak: hayran takip sitesi <a href="https://www.trpophub.com/big5" target="_blank" rel="noopener">TRPopHub</a> (resmi değildir).</p></section>
 
 <style>
 .slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
@@ -71,7 +73,7 @@ section{padding-top:56px;scroll-margin-top:30px}
 <section id="grup"><h2>Kendi Big5 Kadronu Kur</h2>
 <p class="mut">İsmi bir kutuya sürükle ya da dokunarak ekle. Her üyeye rol ver.</p>
 <div class="row"><button id="s5" class="on">5 kişi</button><button id="s6">6 kişi</button><input id="gname" maxlength="24" placeholder="Grubunun adı"></div>
-<div class="slots" id="slots"></div><div class="chips" id="pool"></div>
+<div class="slots" id="slots"></div><h3 style="color:var(--g);margin-top:16px">Kızlar</h3><div class="chips" id="poolG"></div><h3 style="color:var(--b)">Erkekler</h3><div class="chips" id="poolB"></div>
 <div class="row"><button class="cta" id="mkStory">Story kartı (9:16)</button><button id="mkX">X kartı (16:9)</button><button id="clr">Temizle</button></div><div id="out"></div></section>
 
 <style>
@@ -89,16 +91,6 @@ ol{padding-left:22px}
 <div class="box"><div class="form" id="preds"></div><div class="row"><button class="cta" id="psave">Tahminimi kaydet</button><button id="pshare">X'te paylaş</button><span id="pmsg"></span></div>
 <details><summary>Sonuçlar açıklandı mı? Puanını hesapla</summary><div class="form" id="reals"></div><div class="row"><button id="pscore">Hesapla</button><strong id="pres"></strong></div></details></div></section>
 
-<style>
-.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}
-th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut)}
-.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;display:flex}.bar i{background:var(--g)}.bar b{background:var(--b)}
-</style>
-<section id="tablo"><h2>Kızlar vs. Erkekler</h2>
-<div class="box" id="vs"></div>
-<div class="row"><button id="tg" class="on">Girlband</button><button id="tb">Boyband</button></div>
-<div class="tw"><table><thead><tr><th>Aday</th><th>Toplam puan</th></tr></thead><tbody id="tbody"></tbody></table></div>
-<p class="mut">Güncel toplam puanlar (12 Aralık 2026). Kaynak: hayran takip sitesi <a href="https://www.trpophub.com/big5" target="_blank" rel="noopener">TRPopHub</a> (resmi değildir).</p></section>
 
 <style>.perf{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.perf select{min-width:110px}</style>
 <section id="sahne"><h2>Sahneleri Puanla</h2><p class="mut">Her sahneye 10 üzerinden puan ver, kendi listen oluşsun.</p><div id="perfs"></div>
@@ -124,10 +116,7 @@ const ini=n=>n.split(' ').filter((_,i,a)=>i===0||i===a.length-1).map(s=>s[0]).jo
 const av=p=>el('div','av '+p.g,ini(p.n));
 
 /* Kadro */
-let filter='all';
-function cards(){const c=$('#cards');c.textContent='';
- ALL.filter(p=>filter==='all'||p.g===filter).forEach(p=>{const b=el('button','p '+p.g);b.append(av(p),el('span','',p.n),el('small','','Toplam puan: '+p.s));b.onclick=()=>detail(p);c.append(b)})}
-[['all','Yarışanlar'],['G','Girlband'],['B','Boyband']].forEach(([k,t])=>{const b=el('button',k==='all'?'on':'',t);b.onclick=()=>{filter=k;[...$('#filters').children].forEach(x=>x.className='');b.className='on';$('#detail').style.display='none';cards()};$('#filters').append(b)});
+['G','B'].forEach(g=>active(g).sort((a,b)=>b.s-a.s).forEach(p=>{const r=el('tr'),n=el('td'),b=el('button','',p.n);b.onclick=()=>detail(p);n.append(b);r.append(n,el('td','num',p.s));$('#t'+g).append(r)}));
 const SK=['Vokal','Dans','Karizma','Uyum'];
 function radar(v){const pt=(i,r)=>{const a=i*Math.PI/2-Math.PI/2;return (150+Math.cos(a)*r)+','+(130+Math.sin(a)*r)};
  return '<svg viewBox="0 0 300 260" role="img" aria-label="Yetenek grafiği">'+[25,50,75,100].map(r=>'<polygon fill="none" stroke="#322b4a" points="'+SK.map((_,i)=>pt(i,r)).join(' ')+'"/>').join('')+'<polygon fill="#c7ff4a55" stroke="#c7ff4a" stroke-width="2" points="'+v.map((x,i)=>pt(i,x)).join(' ')+'"/>'+[[150,16,'Vokal'],[275,134,'Dans'],[150,252,'Karizma'],[26,134,'Uyum']].map(t=>'<text x="'+t[0]+'" y="'+t[1]+'" fill="#a79fc4" font-size="12" text-anchor="middle">'+t[2]+'</text>').join('')+'</svg>'}
@@ -152,8 +141,8 @@ function slots(){const s=$('#slots');s.textContent='';
  $('#s5').className=size===5?'on':'';$('#s6').className=size===6?'on':''}
 function put(n,i){if(!by(n))return;const old=team.findIndex(m=>m&&m.n===n),prev=team[i];const m=old>=0?team[old]:{n,r:ROLES[i]};if(old>=0)team[old]=prev||null;team[i]=m;sel=null;keep()}
 function keep(){save('team',team);save('size',size);slots()}
-ALL.forEach(p=>{const b=el('button',p.g,(p.g==='G'?'♀ ':'♂ ')+p.n);b.draggable=true;b.style.color=p.g==='G'?'var(--g)':'var(--b)';b.ondragstart=e=>e.dataTransfer.setData('text',p.n);
- b.onclick=()=>{let i=sel;if(i==null){if(team.slice(0,size).some(m=>m&&m.n===p.n))return;for(let k=0;k<size;k++)if(!team[k]){i=k;break}}if(i!=null)put(p.n,i)};$('#pool').append(b)});
+ALL.forEach(p=>{const b=el('button',p.g,p.n);b.draggable=true;b.style.color=p.g==='G'?'var(--g)':'var(--b)';b.ondragstart=e=>e.dataTransfer.setData('text',p.n);
+ b.onclick=()=>{let i=sel;if(i==null){if(team.slice(0,size).some(m=>m&&m.n===p.n))return;for(let k=0;k<size;k++)if(!team[k]){i=k;break}}if(i!=null)put(p.n,i)};$('#pool'+p.g).append(b)});
 $('#s5').onclick=()=>{size=5;sel=null;keep()};$('#s6').onclick=()=>{size=6;sel=null;keep()};
 $('#clr').onclick=()=>{team=[];$('#out').textContent='';keep()};
 function card(W,H){const out=$('#out');out.textContent='';const m=team.slice(0,size).filter(x=>x&&by(x.n));
@@ -191,11 +180,6 @@ $('#psave').onclick=()=>{save('pred',picks());$('#pmsg').textContent='Kaydedildi
 $('#pshare').onclick=()=>tweet('Big5 tahminim: '+Q.filter(([k])=>$('#p'+k).value).map(([k,t])=>t+': '+$('#p'+k).value).join(' | '));
 $('#pscore').onclick=()=>{const s=load('pred',{});let n=0;Q.forEach(([k])=>{const r=$('#r'+k).value;if(r&&s[k]===r)n+=10});$('#pres').textContent=Object.keys(s).length?'Puanın: '+n+' / 40':'Önce tahmin kaydet.'};
 
-/* Tablo */
-function table(g){const t=$('#tbody');t.textContent='';active(g).sort((a,b)=>b.s-a.s).forEach(p=>{const r=el('tr');r.append(el('td','',p.n),el('td','',p.s));t.append(r)});$('#tg').className=g==='G'?'on':'';$('#tb').className=g==='B'?'on':''}
-$('#tg').onclick=()=>table('G');$('#tb').onclick=()=>table('B');
-(function(){const sum=g=>active(g).reduce((s,p)=>s+p.s,0),a=sum('G'),b=sum('B');const bar=el('div','bar'),i=el('i'),j=el('b');i.style.width=100*a/(a+b)+'%';j.style.flex=1;bar.append(i,j);$('#vs').append(el('p','','Yarışanların toplam puanı: Kızlar '+a+' · Erkekler '+b),bar)})();
-
 /* Sahneler */
 const PF=[['w1g','1. hafta · Girlband eleme düellosu, “Cümlelerim”'],['w1b','1. hafta · Boyband eleme düellosu, “Ayrılıyoruz”'],['e12','12. bölüm · Boyband Performans Gecesi #3, “Ayna”'],['e15','15. bölüm · Girlband Performans Gecesi #4, “Touch”']];
 const sc=load('perf',{});PF.forEach(([k,t])=>{const d=el('label','box perf'),s=el('select');s.add(new Option('Puan ver',''));for(let i=10;i>0;i--)s.add(new Option(i+' / 10',i));s.value=sc[k]||'';s.onchange=()=>{sc[k]=s.value;save('perf',sc)};d.append(el('span','',t),s);$('#perfs').append(d)});
@@ -205,7 +189,7 @@ const QS=[['Kampta ilk gün ne yaparsın?',['Herkesi tanıştırır, plan yapar�
 function quiz(i=0,s=[0,0,0,0]){const q=$('#quiz');q.textContent='';if(i===QS.length){const r=RES[s.indexOf(Math.max(...s))],again=el('button','','Tekrar çöz');again.onclick=()=>quiz();q.append(el('h3','','Sen bir '+r+' olurdun!'),shareBtn('Big5 testinde rolüm: '+r),' ',again);return}
  q.append(el('h3','',QS[i][0]));const row=el('div','row');QS[i][1].forEach((t,k)=>{const b=el('button','',t);b.onclick=()=>{const n=[...s];n[k]++;quiz(i+1,n)};row.append(b)});q.append(row)}
 $('#isend').onclick=()=>{const v=$('#idea').value.trim();if(v)tweet('Big5 için önerim: '+v)};
-cards();slots();table('G');quiz();
+slots();quiz();
 </script>
 </body>
 </html>
