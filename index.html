@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Big5 Sahne Arkası · Hayran Sitesi</title>
+<meta name="claude:search" content="Big5 Türkiye 2. sezon için resmi olmayan Türkçe hayran sitesi. Hayalindeki grubu kurup paylaşım kartı yapar, O mu Bu mu turnuvası ve kör sıralama oynar, yarışmacıları puanlar, tahmin yapar ve puan tablosunu incelersin.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0b16;--card:#191527;--line:#322b4a;--ink:#f4f1ff;--mut:#a79fc4;--g:#ff5fa2;--b:#4cc9ff;--a:#c7ff4a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.15;margin:0 0 10px}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+button{cursor:pointer;font-weight:600}button:hover,button:focus-visible{border-color:var(--a)}
+button.on,button.cta{background:var(--a);color:#11130a;border-color:var(--a)}
+a{color:var(--a)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:#0d0b16ee;border-bottom:1px solid var(--line)}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:99px;font-weight:600}
+nav a:hover{background:var(--card)}
+main{max-width:1040px;margin:0 auto;padding:0 16px 60px}
+section{padding-top:56px;scroll-margin-top:30px}
+.hero{padding-top:44px}.hero h1{font-size:clamp(34px,8vw,72px);font-weight:800}
+.hero h1 b{color:var(--g)}.hero h1 i{color:var(--b);font-style:normal}
+.mut{color:var(--mut)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stats strong{display:block;font:800 26px Unbounded,system-ui;color:var(--a)}
+</style>
+<nav><a href="#kadro">Kadro</a><a href="#grup">Grubunu Kur</a><a href="#oyun">O mu, Bu mu?</a><a href="#tahmin">Tahmin</a><a href="#tablo">Puan Durumu</a><a href="#sahne">Sahneler</a><a href="#test">Test</a><a href="#oneri">Öneri</a></nav>
+<main>
+<header class="hero">
+<p class="mut">Resmi olmayan hayran sitesi · Big5, Hypers veya yarışmacılarla bağlantısı yoktur</p>
+<h1><b>Big5</b> Sahne <i>Arkası</i></h1>
+<p>2. sezonda kızlar ve erkekler aynı anda yarışıyor. Kadronu kur, favorini seç, kartını paylaş.</p>
+<div class="stats">
+<div class="box"><strong>26 Ekim</strong>Ana sezonun başlangıcı</div>
+<div class="box"><strong>15. bölüm</strong>10 Aralık: İrem Derici konuk, Girlband sahnesi</div>
+<div class="box"><strong>14 + 14</strong>Yarışan girlband ve boyband adayı</div>
+<div class="box"><strong>6 veda</strong>İlk 3 haftada elenenler</div>
+</div>
+<p class="mut">Veriler 12 Aralık 2026 itibarıyla derlendi; 4. hafta henüz sürüyor.</p>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.p{text-align:left;padding:12px;border-radius:16px}.p.out{opacity:.45}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 15px Unbounded,system-ui;color:#0d0b16;margin-bottom:8px}
+.G .av,.av.G{background:var(--g)}.B .av,.av.B{background:var(--b)}
+.p small{display:block;color:var(--mut)}
+#detail{margin-top:14px;display:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.two svg{width:100%;max-width:340px;height:auto}
+.sl{display:grid;grid-template-columns:110px 1fr 36px;gap:8px;align-items:center}.sl input{padding:0;accent-color:var(--a)}
+</style>
+<section id="kadro"><h2>Kadro</h2>
+<p class="mut">Bir karta dokun: puan grafiğini gör, kendi yetenek puanlarını ver.</p>
+<div class="row" id="filters"></div><div class="grid" id="cards"></div><div class="box" id="detail"></div></section>
+
+<style>
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.slot{border:2px dashed var(--line);border-radius:16px;padding:10px;min-height:120px;text-align:center}
+.slot.over,.slot.sel{border-color:var(--a)}.slot select{width:100%;padding:5px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.chips button{padding:6px 10px;border-radius:99px}
+#out img{max-width:min(100%,360px);border-radius:14px;margin-top:10px;display:block}
+</style>
+<section id="grup"><h2>Kendi Big5 Kadronu Kur</h2>
+<p class="mut">İsmi bir kutuya sürükle ya da dokunarak ekle. Her üyeye rol ver.</p>
+<div class="row"><button id="s5" class="on">5 kişi</button><button id="s6">6 kişi</button><input id="gname" maxlength="24" placeholder="Grubunun adı"></div>
+<div class="slots" id="slots"></div><div class="chips" id="pool"></div>
+<div class="row"><button class="cta" id="mkStory">Story kartı (9:16)</button><button id="mkX">X kartı (16:9)</button><button id="clr">Temizle</button></div><div id="out"></div></section>
+
+<style>
+.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center}
+.duel button{padding:28px 8px;border-radius:18px}.duel .av{margin:0 auto 10px}
+ol{padding-left:22px}
+</style>
+<section id="oyun"><h2>O mu, Bu mu? ve Kör Sıralama</h2>
+<div class="row"><button data-g="tG">Kızlar turnuvası</button><button data-g="tB">Erkekler turnuvası</button><button data-g="bG">Kör sıralama: Kızlar</button><button data-g="bB">Kör sıralama: Erkekler</button></div>
+<div class="box" id="game">Bir mod seç.</div></section>
+
+<style>.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.form select{width:100%}</style>
+<section id="tahmin"><h2>Tahmin Defteri</h2>
+<p class="mut">Sıradaki bölümlerden önce tahminini kaydet. MVP ve eleme düellosu açıklanınca puanını hesapla (her doğru 10 puan). Tahminler yalnızca bu tarayıcıda saklanır.</p>
+<div class="box"><div class="form" id="preds"></div><div class="row"><button class="cta" id="psave">Tahminimi kaydet</button><button id="pshare">X'te paylaş</button><span id="pmsg"></span></div>
+<details><summary>Sonuçlar açıklandı mı? Puanını hesapla</summary><div class="form" id="reals"></div><div class="row"><button id="pscore">Hesapla</button><strong id="pres"></strong></div></details></div></section>
+
+<style>
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:420px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut)}tr.out td{opacity:.45}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;display:flex}.bar i{background:var(--g)}.bar b{background:var(--b)}
+</style>
+<section id="tablo"><h2>Kızlar vs. Erkekler</h2>
+<div class="box" id="vs"></div>
+<div class="row"><button id="tg" class="on">Girlband</button><button id="tb">Boyband</button></div>
+<div class="tw"><table><thead><tr><th>Aday</th><th>H1</th><th>H2</th><th>H3</th><th>H4*</th><th>MVP†</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<p class="mut">Kümülatif puan: grup Big Yes +1, MVP +1, elenenden Big Yes +1, Big No -1. *4. hafta devam ediyor. †MVP sayısı 3. hafta sonu itibarıyla. Kaynak: hayran takip sitesi <a href="https://www.trpophub.com/big5" target="_blank" rel="noopener">TRPopHub</a> (resmi değildir).</p></section>
+
+<style>.perf{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.perf select{min-width:110px}</style>
+<section id="sahne"><h2>Sahneleri Puanla</h2><p class="mut">Her sahneye 10 üzerinden puan ver, kendi listen oluşsun.</p><div id="perfs"></div>
+<p><a href="https://www.youtube.com/@big5turkiye" target="_blank" rel="noopener">Bölümleri resmi YouTube kanalında izle</a></p></section>
+
+<section id="test"><h2>Big5'ta Hangi Rolde Olurdun?</h2><div class="box" id="quiz"></div></section>
+
+<style>#idea{flex:1;min-width:220px}</style>
+<section id="oneri"><h2>Şarkı ve Düet Önerisi</h2><p class="mut">Önerini yaz, X'te paylaşıp diğer hayranların fikrini al.</p>
+<div class="row"><input id="idea" maxlength="180" placeholder="Örn. Gelecek hafta şu şarkıyı söylesinler…"><button class="cta" id="isend">X'te paylaş</button></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s), el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('b5_'+k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem('b5_'+k,JSON.stringify(v))}catch(e){}};
+const tweet=t=>{const a=el('a');a.href='https://x.com/intent/tweet?text='+encodeURIComponent(t+' #Big5Türkiye');a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()};
+/* [ad, H1, H2, H3, H4, MVP, elendiği hafta] — yeni hafta geldiğinde yalnızca burayı güncelle */
+const G=[['Naz Lal Ceyhan',2,3,4,4,1],['Ecem Eser Atalay',0,2,3,4,1],['Aişe Ayin',1,2,2,3,0],['Fatime Lariz Kitay',1,2,2,3,0],['Ezgi Güçlü',1,2,2,2,0],['Belinay Çebi',0,1,2,2,0],['Zeynep Taşbaşı',1,1,2,2,0],['Cybelle Sude Güçlüer',0,-1,1,1,1],['Tuğçe Oral',0,0,1,1,0],['Ödül Sakuçoğlu',0,0,0,1,0],['Yağmur Aydın',0,0,0,1,0],['Ece Nur Bağış',1,1,0,0,0],['Beril Turhanlar',0,0,0,0,0],['Daria Türker',-1,-1,-1,-1,0],['Lara Louise Wellington',0,0,0,null,0,3],['Esra Bayraktar',0,0,null,null,0,2],['Elvin Özkaya',0,null,null,null,0,1]];
+const B=[['Arda Çatak',0,1,2,2,1],['Harun Gülbahar',2,2,2,2,1],['Arda Özal',0,1,2,2,0],['Poyraz Mert',1,2,2,2,0],['Yiğit Güney',1,1,2,2,0],['Ömer Faruk Kabak',0,0,1,1,1],['Baran Güven',0,1,1,1,0],['Efe Adabaş',1,1,1,1,0],['Kıvanç Öztürk',0,1,1,1,0],['Taha Yıldız',0,0,1,1,0],['Berkay Kendigül',0,0,1,1,0],['Demir Demircioğlu',0,1,1,1,0],['Emir Kolçe',1,1,1,1,0],['Ömür Özkapıcı',0,0,0,0,0],['Eren Ağıllı',0,0,0,null,0,3],['Efe Alim',0,0,null,null,0,2],['Arben Alacalıoğlu',0,null,null,null,0,1]];
+const ALL=[...G.map(r=>({n:r[0],g:'G',w:r.slice(1,5),m:r[5],out:r[6]})),...B.map(r=>({n:r[0],g:'B',w:r.slice(1,5),m:r[5],out:r[6]}))];
+const active=g=>ALL.filter(p=>!p.out&&(!g||p.g===g)), by=n=>ALL.find(p=>p.n===n);
+const ini=n=>n.split(' ').filter((_,i,a)=>i===0||i===a.length-1).map(s=>s[0]).join('');
+const av=p=>el('div','av '+p.g,ini(p.n));
+
+/* Kadro */
+let filter='all';
+function cards(){const c=$('#cards');c.textContent='';
+ ALL.filter(p=>filter==='out'?p.out:!p.out&&(filter==='all'||p.g===filter)).forEach(p=>{const b=el('button','p '+p.g+(p.out?' out':''));b.append(av(p),el('span','',p.n),el('small','',p.out?p.out+'. haftada elendi':'Puan: '+p.w[3]));b.onclick=()=>detail(p);c.append(b)})}
+[['all','Yarışanlar'],['G','Girlband'],['B','Boyband'],['out','Elenenler']].forEach(([k,t])=>{const b=el('button',k==='all'?'on':'',t);b.onclick=()=>{filter=k;[...$('#filters').children].forEach(x=>x.className='');b.className='on';$('#detail').style.display='none';cards()};$('#filters').append(b)});
+const SK=['Vokal','Dans','Karizma','Uyum'];
+function radar(v){const pt=(i,r)=>{const a=i*Math.PI/2-Math.PI/2;return (150+Math.cos(a)*r)+','+(130+Math.sin(a)*r)};
+ return '<svg viewBox="0 0 300 260" role="img" aria-label="Yetenek grafiği">'+[25,50,75,100].map(r=>'<polygon fill="none" stroke="#322b4a" points="'+SK.map((_,i)=>pt(i,r)).join(' ')+'"/>').join('')+'<polygon fill="#c7ff4a55" stroke="#c7ff4a" stroke-width="2" points="'+v.map((x,i)=>pt(i,x)).join(' ')+'"/>'+[[150,16,'Vokal'],[275,134,'Dans'],[150,252,'Karizma'],[26,134,'Uyum']].map(t=>'<text x="'+t[0]+'" y="'+t[1]+'" fill="#a79fc4" font-size="12" text-anchor="middle">'+t[2]+'</text>').join('')+'</svg>'}
+function trend(p){const pts=p.w.map((v,i)=>v==null?null:[30+i*80,140-v*26,v,i]).filter(Boolean);
+ return '<svg viewBox="0 0 300 200" role="img" aria-label="Haftalık puan"><line x1="20" x2="290" y1="140" y2="140" stroke="#322b4a"/><polyline fill="none" stroke="'+(p.g==='G'?'#ff5fa2':'#4cc9ff')+'" stroke-width="3" points="'+pts.map(a=>a[0]+','+a[1]).join(' ')+'"/>'+pts.map(a=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="4" fill="#f4f1ff"/><text x="'+a[0]+'" y="'+(a[1]-10)+'" fill="#f4f1ff" font-size="12" text-anchor="middle">'+a[2]+'</text><text x="'+a[0]+'" y="192" fill="#a79fc4" font-size="11" text-anchor="middle">H'+(a[3]+1)+'</text>').join('')+'</svg>'}
+function detail(p){const d=$('#detail');d.style.display='block';d.textContent='';
+ const all=load('skills',{}),v=all[p.n]||[50,50,50,50];d.append(el('h3','',p.n));
+ const two=el('div','two'),l=el('div'),r=el('div'),chart=el('div');chart.innerHTML=radar(v);
+ l.append(el('p','mut','Haftalara göre puan')); const t=el('div');t.innerHTML=trend(p);l.append(t);
+ r.append(el('p','mut','Senin kartın (100 üzerinden)'),chart);
+ SK.forEach((s,i)=>{const row=el('label','sl'),inp=el('input'),o=el('span','',v[i]);inp.type='range';inp.min=0;inp.max=100;inp.value=v[i];inp.oninput=()=>{v[i]=+inp.value;o.textContent=inp.value;chart.innerHTML=radar(v);all[p.n]=v;save('skills',all)};row.append(el('span','',s),inp,o);r.append(row)});
+ two.append(l,r);d.append(two);d.scrollIntoView({block:'nearest'})}
+
+/* Grup kurucu */
+const ROLES=['Lider','Ana Vokal','Ana Dansçı','Rapçi','Visual','Vokal','Dansçı'];
+let size=load('size',5),team=load('team',[]),sel=null;
+function slots(){const s=$('#slots');s.textContent='';
+ for(let i=0;i<size;i++){const m=team[i],d=el('div','slot'+(sel===i?' sel':''));
+  if(m&&by(m.n)){const p=by(m.n),r=el('select');r.setAttribute('aria-label','Rol');ROLES.forEach(x=>r.add(new Option(x,x)));r.value=m.r;r.onchange=()=>{m.r=r.value;save('team',team)};const x=el('button','','Çıkar');x.onclick=e=>{e.stopPropagation();team[i]=null;keep()};const a=av(p);a.style.margin='0 auto 6px';d.append(a,el('div','',p.n),r,x)}
+  else d.append(el('p','mut',(i+1)+'. üye'));
+  d.onclick=e=>{if(e.target.closest('select,button'))return;sel=sel===i?null:i;slots()};
+  d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=()=>d.classList.remove('over');
+  d.ondrop=e=>{e.preventDefault();put(e.dataTransfer.getData('text'),i)};s.append(d)}
+ $('#s5').className=size===5?'on':'';$('#s6').className=size===6?'on':''}
+function put(n,i){if(!by(n))return;const old=team.findIndex(m=>m&&m.n===n),prev=team[i];const m=old>=0?team[old]:{n,r:ROLES[i]};if(old>=0)team[old]=prev||null;team[i]=m;sel=null;keep()}
+function keep(){save('team',team);save('size',size);slots()}
+ALL.filter(p=>!p.out).forEach(p=>{const b=el('button',p.g,(p.g==='G'?'♀ ':'♂ ')+p.n);b.draggable=true;b.style.color=p.g==='G'?'var(--g)':'var(--b)';b.ondragstart=e=>e.dataTransfer.setData('text',p.n);
+ b.onclick=()=>{let i=sel;if(i==null){if(team.slice(0,size).some(m=>m&&m.n===p.n))return;for(let k=0;k<size;k++)if(!team[k]){i=k;break}}if(i!=null)put(p.n,i)};$('#pool').append(b)});
+$('#s5').onclick=()=>{size=5;sel=null;keep()};$('#s6').onclick=()=>{size=6;sel=null;keep()};
+$('#clr').onclick=()=>{team=[];$('#out').textContent='';keep()};
+function card(W,H){const out=$('#out');out.textContent='';const m=team.slice(0,size).filter(x=>x&&by(x.n));
+ if(!m.length){out.append(el('p','','Önce en az bir üye ekle.'));return}
+ const c=el('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),gr=x.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#2a0f2c');gr.addColorStop(.5,'#0d0b16');gr.addColorStop(1,'#0b2436');x.fillStyle=gr;x.fillRect(0,0,W,H);
+ x.textAlign='center';const tall=H>W,title=$('#gname').value.trim()||'Hayalimdeki Big5';
+ x.fillStyle='#c7ff4a';x.font='800 '+(tall?72:60)+'px Unbounded,sans-serif';x.fillText(title,W/2,tall?210:120,W-80);
+ m.forEach((t,i)=>{const p=by(t.n),col=p.g==='G'?'#ff5fa2':'#4cc9ff';let cx,cy,rad,nx,ny;
+  if(tall){const gap=1400/m.length;cy=330+gap*i+gap/2;cx=200;rad=82;nx=320;ny=cy}else{const gap=(W-80)/m.length;cx=40+gap*i+gap/2;cy=380;rad=Math.min(100,gap/2-16);nx=cx;ny=580}
+  x.fillStyle=col;x.beginPath();x.arc(cx,cy,rad,0,7);x.fill();x.fillStyle='#0d0b16';x.textAlign='center';x.textBaseline='middle';x.font='800 '+rad*.65+'px Unbounded,sans-serif';x.fillText(ini(p.n),cx,cy);
+  x.textAlign=tall?'left':'center';const max=tall?W-nx-60:(W-80)/m.length-14;x.fillStyle='#f4f1ff';x.font='800 '+(tall?46:28)+'px Manrope,sans-serif';x.fillText(p.n,nx,ny-(tall?24:0),max);x.fillStyle=col;x.font='600 '+(tall?36:24)+'px Manrope,sans-serif';x.fillText(t.r,nx,ny+(tall?36:46),max);x.textBaseline='alphabetic'});
+ x.textAlign='center';x.fillStyle='#a79fc4';x.font='600 30px Manrope,sans-serif';x.fillText('Big5 Sahne Arkası · hayran yapımı',W/2,H-50);
+ const url=c.toDataURL('image/png'),img=el('img');img.src=url;img.alt=title;const a=el('a','','Kartı indir (PNG)');a.href=url;a.download='big5-kadrom.png';
+ out.append(img,a,el('p','mut','İndirme açılmazsa görsele basılı tut ya da sağ tıklayıp kaydet.'));img.scrollIntoView({block:'nearest'})}
+$('#mkStory').onclick=()=>card(1080,1920);$('#mkX').onclick=()=>card(1600,900);
+
+/* Oyunlar */
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const shareBtn=t=>{const b=el('button','cta',"Sonucu X'te paylaş");b.onclick=()=>tweet(t);return b};
+function tour(g){let round=shuf(active(g)),next=[];const box=$('#game');
+ (function step(){box.textContent='';if(round.length<2){next.push(...round);round=next;next=[];if(round.length===1){const w=round[0];box.append(el('h3','','Şampiyonun: '+w.n),shareBtn('O mu Bu mu turnuvamın şampiyonu: '+w.n));return}round=shuf(round)}
+  const[a,b]=round.splice(0,2),d=el('div','duel'),mk=p=>{const k=el('button');k.append(av(p),el('div','',p.n));k.onclick=()=>{next.push(p);step()};return k};d.append(mk(a),el('strong','','mu?'),mk(b));
+  box.append(el('p','mut','Kalan aday: '+(round.length+next.length+2)),d)})()}
+function blind(g){const q=shuf(active(g)).slice(0,5),rank=[null,null,null,null,null],box=$('#game');let i=0;
+ (function step(){box.textContent='';const ol=el('ol');rank.forEach((p,k)=>{const li=el('li','',p?p.n+' ':'');if(!p&&i<5){const b=el('button','','Buraya koy');b.onclick=()=>{rank[k]=q[i++];step()};li.append(b)}ol.append(li)});
+  box.append(el('h3','',i<5?'Sıradaki: '+q[i].n:'Sıralaman hazır'),ol);if(i===5)box.append(shareBtn('Kör sıralamam: '+rank.map((p,k)=>(k+1)+'. '+p.n).join(', ')))})()}
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const[m,g]=b.dataset.g;(m==='t'?tour:blind)(g)});
+
+/* Tahmin */
+const Q=[['gm','Girlband MVP','G'],['bm','Boyband MVP','B'],['gd','Girlband eleme düellosu','G'],['bd','Boyband eleme düellosu','B']];
+[['preds','p'],['reals','r']].forEach(([id,pre])=>Q.forEach(([k,t,g])=>{const l=el('label','',t),s=el('select');s.id=pre+k;s.add(new Option('Seç…',''));active(g).forEach(p=>s.add(new Option(p.n,p.n)));l.append(s);$('#'+id).append(l)}));
+const saved=load('pred',{});Q.forEach(([k])=>{if(saved[k])$('#p'+k).value=saved[k]});
+const picks=()=>Object.fromEntries(Q.map(([k])=>[k,$('#p'+k).value]));
+$('#psave').onclick=()=>{save('pred',picks());$('#pmsg').textContent='Kaydedildi.'};
+$('#pshare').onclick=()=>tweet('Big5 tahminim: '+Q.filter(([k])=>$('#p'+k).value).map(([k,t])=>t+': '+$('#p'+k).value).join(' | '));
+$('#pscore').onclick=()=>{const s=load('pred',{});let n=0;Q.forEach(([k])=>{const r=$('#r'+k).value;if(r&&s[k]===r)n+=10});$('#pres').textContent=Object.keys(s).length?'Puanın: '+n+' / 40':'Önce tahmin kaydet.'};
+
+/* Tablo */
+function table(g){const t=$('#tbody');t.textContent='';ALL.filter(p=>p.g===g).sort((a,b)=>(!!a.out-!!b.out)||b.w[3]-a.w[3]).forEach(p=>{const r=el('tr',p.out?'out':'');r.append(el('td','',p.n+(p.out?' (elendi)':'')));p.w.forEach(v=>r.append(el('td','',v==null?'–':v)));r.append(el('td','',p.m));t.append(r)});$('#tg').className=g==='G'?'on':'';$('#tb').className=g==='B'?'on':''}
+$('#tg').onclick=()=>table('G');$('#tb').onclick=()=>table('B');
+(function(){const sum=g=>active(g).reduce((s,p)=>s+p.w[3],0),a=sum('G'),b=sum('B');const bar=el('div','bar'),i=el('i'),j=el('b');i.style.width=100*a/(a+b)+'%';j.style.flex=1;bar.append(i,j);$('#vs').append(el('p','','Yarışanların toplam puanı: Kızlar '+a+' · Erkekler '+b),bar)})();
+
+/* Sahneler */
+const PF=[['w1g','1. hafta · Eleme düellosu: Belinay & Elvin, “Cümlelerim”'],['w1b','1. hafta · Eleme düellosu: Arben & Taha, “Ayrılıyoruz”'],['e12','12. bölüm · Boyband Performans Gecesi #3, “Ayna”'],['e15','15. bölüm · Girlband Performans Gecesi #4, “Touch”']];
+const sc=load('perf',{});PF.forEach(([k,t])=>{const d=el('label','box perf'),s=el('select');s.add(new Option('Puan ver',''));for(let i=10;i>0;i--)s.add(new Option(i+' / 10',i));s.value=sc[k]||'';s.onchange=()=>{sc[k]=s.value;save('perf',sc)};d.append(el('span','',t),s);$('#perfs').append(d)});
+
+/* Test */
+const QS=[['Kampta ilk gün ne yaparsın?',['Herkesi tanıştırır, plan yaparım','Isınma için vokal açarım','Koreografiyi ezberlemeye başlarım','Köşede söz yazarım']],['Sahneden önce…',['Ekibe moral veririm','Nakaratı mırıldanırım','Son kez adımları sayarım','Kendi partımı tekrar ederim']],['Hayalindeki an?',['Grubun adına ödül almak','Salonun şarkını söylemesi','Dans break’inde alkış kopması','Yazdığın verse’ün viral olması']]],RES=['Lider','Ana Vokal','Ana Dansçı','Rapçi'];
+function quiz(i=0,s=[0,0,0,0]){const q=$('#quiz');q.textContent='';if(i===QS.length){const r=RES[s.indexOf(Math.max(...s))],again=el('button','','Tekrar çöz');again.onclick=()=>quiz();q.append(el('h3','','Sen bir '+r+' olurdun!'),shareBtn('Big5 testinde rolüm: '+r),' ',again);return}
+ q.append(el('h3','',QS[i][0]));const row=el('div','row');QS[i][1].forEach((t,k)=>{const b=el('button','',t);b.onclick=()=>{const n=[...s];n[k]++;quiz(i+1,n)};row.append(b)});q.append(row)}
+$('#isend').onclick=()=>{const v=$('#idea').value.trim();if(v)tweet('Big5 için önerim: '+v)};
+cards();slots();table('G');quiz();
+</script>
+</body>
+</html>
